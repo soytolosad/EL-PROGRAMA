@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡¿QUIERES SONAR EN EL PROGRAMA?! — EL PROGRAMA</title>
+  <meta name="description" content="Convocatoria abierta: descarga los requisitos para sonar en el programa y sube tu EPK en PDF. Además, juega nuestro mini‑juego de ladrillos." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23FFCF02'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%235cc0c6'/%3E%3Ccircle cx='40' cy='24' r='5' fill='%23e72486'/%3E%3Crect x='18' y='32' width='28' height='6' rx='3' fill='%230b0b0d'/%3E%3C/svg%3E"/>
+
+  <!-- Meta para redes -->
+  <meta property="og:title" content="¡¿QUIERES SONAR EN EL PROGRAMA?!" />
+  <meta property="og:description" content="Descarga requisitos y sube tu EPK en PDF. EL PROGRAMA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --fg:#ececec;
+      --muted:#b6b6b6;
+      --brand:#FFCF02;    /* Principal */
+      --brand-2:#5cc0c6;  /* Secundario */
+      --brand-3:#e72486;  /* Tercero */
+      --card:#121217;
+      --border:#23232a;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(255,207,2,.18), transparent 60%),
+        radial-gradient(1000px 600px at -10% 110%, rgba(92,192,198,.14), transparent 60%),
+        var(--bg);
+      color:var(--fg); line-height:1.55;
+    }
+    a{color:var(--brand)}
+    .wrap{max-width:var(--max); margin-inline:auto; padding:clamp(16px,2.5vw,24px)}
+    header{position:sticky; top:0; backdrop-filter:saturate(140%) blur(8px); background:rgba(11,11,13,.6); border-bottom:1px solid var(--border); z-index:20}
+    .nav{display:flex; align-items:center; gap:16px; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--fg)}
+    .brand-img{width:132px; height:auto; display:block}
+    .brand-fallback{width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:grid; place-items:center; font-weight:800; color:#0b0b0d}
+    nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0}
+    nav a{color:var(--fg); text-decoration:none; font-weight:600}
+    .btn{display:inline-grid; place-items:center; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0b0d; text-decoration:none; font-weight:800; border:1px solid #0000}
+    .btn-outline{display:inline-grid; place-items:center; padding:10px 16px; border-radius:12px; background:transparent; color:var(--fg); text-decoration:none; font-weight:800; border:1px solid var(--border)}
+    .pill{border:1px solid var(--border); border-radius:999px; padding:6px 10px; color:var(--muted); font-size:.85rem}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{padding:clamp(36px,6vw,72px) 0}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .kicker{color:var(--brand-2); font-weight:800; letter-spacing:.3px; text-transform:uppercase; font-size:.85rem}
+    .hero h1{font-size:clamp(28px,5vw,56px); line-height:1.08; margin:.2em 0}
+    .hero p{color:var(--muted); font-size:clamp(16px,1.6vw,18px)}
+    .hero-actions{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px}
+    .mock{aspect-ratio:16/10; border-radius:14px; background:repeating-linear-gradient(135deg,#191920 0 12px,#14141a 12px 24px); display:grid; place-items:center; color:var(--muted); font-size:.9rem}
+
+    /* Grids */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .col-4{grid-column:span 4}
+    .col-6{grid-column:span 6}
+    .col-12{grid-column:span 12}
+
+    /* Posts */
+    .post{display:flex; flex-direction:column; gap:10px}
+    .post img{width:100%; height:auto; border-radius:12px; border:1px solid var(--border)}
+    .post .tag{font-size:.75rem; color:var(--brand-2); font-weight:800}
+    .post h3{margin:0; font-size:1.05rem}
+    .post p{margin:0; color:var(--muted); font-size:.95rem}
+
+    /* Sections */
+    section{padding:clamp(28px,5vw,56px) 0}
+    .sec-head{display:flex; align-items:end; justify-content:space-between; margin-bottom:14px}
+    .sec-head h2{margin:0; font-size:clamp(20px,3vw,28px)}
+
+    /* Forms */
+    .input, textarea{width:100%; margin:6px 0 12px; padding:10px; border-radius:10px; border:1px solid var(--border); background:#0f0f13; color:var(--fg)}
+    .hint{color:var(--muted); font-size:.9rem}
+    .error{color:var(--brand-3)}
+    progress{width:100%}
+
+    /* Juego */
+    #gameWrap{display:grid; gap:12px}
+    #gameCanvas{width:100%; max-width:420px; background:#0e0e12; border:1px solid var(--border); border-radius:12px; display:block}
+    .game-ui{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .hud{color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); color:var(--muted); padding-bottom:36px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .mobile-toggle{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--fg)}
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .col-4{grid-column:span 6}
+      .col-6{grid-column:span 6}
+    }
+
+    /* Accesibilidad */
+    .skip-link{position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip-link:focus{left:12px; top:12px; width:auto; height:auto; background:#fff; color:#000; padding:10px; border-radius:8px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Inicio EL PROGRAMA">
+        <!-- Reemplaza assets/radiosad-logo.svg por tu logo -->
+        <img class="brand-img" src="assets/radiosad-logo.svg" alt="Logo EL PROGRAMA" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'">
+        <div class="brand-fallback" aria-hidden="true" style="display:none">R</div>
+        <span style="font-weight:800; letter-spacing:.2px">EL PROGRAMA</span>
+      </a>
+      <nav aria-label="Principal">
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="menu" id="menuBtn">≡</button>
+        <ul id="menu" role="menubar">
+          <li role="none"><a role="menuitem" href="#participa">Participa</a></li>
+          <li role="none"><a role="menuitem" href="#notas">Notas</a></li>
+          <li role="none"><a role="menuitem" href="#juego">Juego</a></li>
+          <li role="none"><a role="menuitem" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#participa">Postular</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Presentación">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Convocatoria abierta</span>
+          <h1>¡¿QUIERES SONAR EN EL PROGRAMA?!</h1>
+          <p>Si eres artista, banda o productor/a y quieres sonar en EL PROGRAMA, descarga los <strong>requisitos</strong> y sube tu <strong>EPK en PDF</strong>. Prometemos escuchar con amor, pero con criterio.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#participa">Descargar requisitos</a>
+            <a class="btn-outline" href="#juego">Tomar un break (juego)</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mock" aria-hidden="true">Área para arte/logo EL PROGRAMA</div>
+          <p class="hint" style="margin-top:12px">Sugerencia: reemplaza este bloque por tu logo en SVG y un collage con los colores <strong>#FFCF02</strong>, <strong>#5cc0c6</strong>, <strong>#e72486</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTICIPA: Descarga PDF + Subida de EPK -->
+    <section id="participa" aria-label="Participa">
+      <div class="sec-head">
+        <h2>Participa — requisitos y envío de EPK</h2>
+        <span class="pill">PDF + carga segura</span>
+      </div>
+      <div class="grid">
+        <!-- Descarga de requisitos -->
+        <div class="col-6 card">
+          <h3 style="margin-top:0">1) Descarga el PDF de requisitos</h3>
+          <p class="hint">Coloca el archivo en <code>/docs/requisitos-radiosad.pdf</code> (o cambia el enlace). Incluye formatos de metadatos, políticas y cesión de uso promocional.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <a class="btn" id="dlReq" href="docs/requisitos-radiosad.pdf" download>Descargar requisitos (.pdf)</a>
+            <a class="btn-outline" href="#" id="verReq" target="_blank" rel="noopener">Ver en el navegador</a>
+          </div>
+          <p class="hint" style="margin-top:10px">Tip: también puedes enlazar a un Google Drive/Dropbox si lo prefieres.</p>
+        </div>
+
+        <!-- Envío de EPK -->
+        <div class="col-6 card">
+          <h3 style="margin-top:0">2) Sube tu EPK en PDF</h3>
+          <form id="epkForm" aria-label="Formulario EPK">
+            <label for="artista">Nombre del proyecto / artista</label>
+            <input class="input" id="artista" name="artista" required placeholder="Tu nombre artístico"/>
+
+            <label for="email">Email de contacto</label>
+            <input class="input" id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com"/>
+
+            <label for="epk">EPK (PDF, máx. 15MB)</label>
+            <input class="input" id="epk" name="epk" type="file" accept="application/pdf" required />
+            <p id="epkInfo" class="hint">Asegúrate de que incluya press photo, bio corta, links y créditos.</p>
+
+            <progress id="prog" max="100" value="0" style="display:none"></progress>
+            <p id="msg" class="hint" role="status" aria-live="polite"></p>
+
+            <button class="btn" type="submit">Enviar EPK</button>
+            <button class="btn-outline" type="button" id="clearBtn">Limpiar</button>
+            <p class="hint" style="margin-top:8px">Al enviar aceptas nuestra política de datos. Solo usaremos tu info para evaluación editorial.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTAS / PUBLICACIONES (placeholder) -->
+    <section id="notas" aria-label="Publicaciones">
+      <div class="sec-head">
+        <h2>Últimas publicaciones</h2>
+        <a class="pill" href="#">Ver todas</a>
+      </div>
+      <div class="grid">
+        <article class="post col-4">
+          <img alt="Collage EL PROGRAMA — nota 1" src="https://placehold.co/800x600/png" loading="lazy" />
+          <span class="tag">Convocatoria</span>
+          <h3>Checklist para tu EPK</h3>
+          <p>Lo esencial que miramos cuando evaluamos material para el programa.</p>
+        </article>
+        <article class="post col-4">
+          <img alt="Collage EL PROGRAMA — nota 2" src="https://placehold.co/800x600/png" loading="lazy" />
+          <span class="tag">Guía</span>
+          <h3>Cómo suena el 1/4 de medio</h3>
+          <p>Nuestro scope editorial, mood y referencias clave.</p>
+        </article>
+        <article class="post col-4">
+          <img alt="Collage EL PROGRAMA — nota 3" src="https://placehold.co/800x600/png" loading="lazy" />
+          <span class="tag">Datos</span>
+          <h3>Tiempos de respuesta</h3>
+          <p>Promedio de escucha y tiempos aproximados de devolución.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- JUEGO: inspirado en esquivar ladrillos -->
+    <section id="juego" aria-label="Juego sencillo">
+      <div class="sec-head">
+        <h2>Mini‑juego: ¡Esquiva los ladrillos!</h2>
+        <span class="pill">WASD / flechas • móvil: toques</span>
+      </div>
+      <div id="gameWrap" class="card">
+        <canvas id="gameCanvas" width="360" height="520" aria-label="Juego de esquivar ladrillos" role="img"></canvas>
+        <div class="game-ui">
+          <button class="btn" id="startBtn">Iniciar</button>
+          <button class="btn-outline" id="pauseBtn">Pausar</button>
+          <button class="btn-outline" id="resetBtn">Reiniciar</button>
+          <span class="hud" id="hud">Puntos: 0 • Mejor: 0</span>
+        </div>
+        <p class="hint">Evita los ladrillos que caen. Aumenta la dificultad con el tiempo. Inspirado en el caos de demoler y sobrevivir, no en ninguna IP específica.</p>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-label="Contacto">
+      <div class="sec-head">
+        <h2>Contacto</h2>
+        <span class="pill">hola@radiosad.co</span>
+      </div>
+      <div class="grid">
+        <div class="col-6 card">
+          <form id="form" aria-label="Formulario de contacto general">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" required placeholder="Tu nombre" class="input"/>
+
+            <label for="email2">Email</label>
+            <input id="email2" name="email" type="email" required placeholder="tucorreo@ejemplo.com" class="input"/>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="¡Hola EL PROGRAMA!" class="input"></textarea>
+
+            <button class="btn" type="submit">Enviar</button>
+            <p id="ok" role="status" style="display:none;margin-top:10px;color:var(--brand-2)">¡Gracias! Te escribiremos pronto.</p>
+          </form>
+        </div>
+        <div class="col-6">
+          <div class="card">
+            <h3 style="margin-top:0">Redes & enlaces</h3>
+            <ul style="margin:0;padding-left:18px;color:var(--muted)">
+              <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="#" target="_blank" rel="noopener">TikTok</a></li>
+              <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+              <li><a href="#" target="_blank" rel="noopener">Spotify / Podcast</a></li>
+              <li><a href="mailto:hola@radiosad.co">hola@radiosad.co</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> EL PROGRAMA · Hecho con ♥ en Bogotá · Paleta: #FFCF02 · #5cc0c6 · #e72486</p>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav móvil
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    btn?.addEventListener('click', ()=>{
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      menu.style.display = open ? 'none' : 'flex';
+      menu.style.flexDirection = 'column';
+      menu.style.gap = '12px';
+      menu.style.marginTop = '12px';
+    });
+
+    // Contacto (demo sin backend)
+    const form = document.getElementById('form');
+    const ok = document.getElementById('ok');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      ok.style.display = 'block';
+      form.reset();
+    });
+
+    // Descarga / ver requisitos
+    const dlReq = document.getElementById('dlReq');
+    const verReq = document.getElementById('verReq');
+    verReq?.addEventListener('click', (e)=>{
+      e.preventDefault();
+      window.open(dlReq.getAttribute('href'), '_blank');
+    });
+
+    // Subida de EPK (demo con validación + opción de integrar endpoint)
+    const epkForm = document.getElementById('epkForm');
+    const epkInput = document.getElementById('epk');
+    const msg = document.getElementById('msg');
+    const prog = document.getElementById('prog');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const UPLOAD_ENDPOINT = '';// Coloca aquí tu endpoint (Formspree, Google Apps Script, backend propio)
+
+    epkInput?.addEventListener('change', ()=>{
+      const f = epkInput.files?.[0];
+      if(!f){ msg.textContent=''; return; }
+      if(f.type !== 'application/pdf'){ msg.textContent='El archivo debe ser PDF.'; msg.className='hint error'; epkInput.value=''; return; }
+      if(f.size > 15 * 1024 * 1024){ msg.textContent='El PDF supera 15MB. Comprime tu EPK.'; msg.className='hint error'; epkInput.value=''; return; }
+      msg.textContent = 'Archivo listo: ' + f.name + ' (' + (f.size/1024/1024).toFixed(2) + ' MB)';
+      msg.className='hint';
+    });
+
+    clearBtn?.addEventListener('click', ()=>{
+      epkForm.reset(); msg.textContent=''; prog.style.display='none'; prog.value=0;
+    });
+
+    epkForm?.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f = epkInput.files?.[0];
+      if(!f){ msg.textContent='Adjunta tu EPK en PDF.'; msg.className='hint error'; return; }
+      if(UPLOAD_ENDPOINT){
+        try{
+          prog.style.display='block'; prog.value=10; msg.textContent='Subiendo…';
+          const data = new FormData(epkForm);
+          data.append('timestamp', new Date().toISOString());
+          const res = await fetch(UPLOAD_ENDPOINT, { method:'POST', body:data });
+          prog.value=80;
+          if(!res.ok) throw new Error('Error de red');
+          prog.value=100; msg.textContent='¡EPK enviado! Revisa tu correo para confirmación.'; msg.className='hint'; epkForm.reset();
+          setTimeout(()=>{ prog.style.display='none'; prog.value=0; }, 800);
+        }catch(err){
+          msg.textContent='No se pudo enviar. Intenta de nuevo o envía por email a hola@radiosad.co'; msg.className='hint error';
+          prog.style.display='none'; prog.value=0;
+        }
+      } else {
+        // Modo demo sin backend: simula una carga
+        prog.style.display='block'; prog.value=30; msg.textContent='Simulando envío…';
+        setTimeout(()=>{ prog.value=75; }, 600);
+        setTimeout(()=>{ prog.value=100; msg.textContent='¡Listo! (demo) Integra tu endpoint en UPLOAD_ENDPOINT.'; msg.className='hint'; epkForm.reset(); }, 1200);
+        setTimeout(()=>{ prog.style.display='none'; prog.value=0; }, 2000);
+      }
+    });
+
+    // =====================
+    // Mini‑juego de ladrillos
+    // =====================
+    (function(){
+      const c = document.getElementById('gameCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      const state = {
+        running:false,
+        over:false,
+        score:0,
+        best: Number(localStorage.getItem('EL PROGRAMA_best')||0),
+        player:{x: W/2-20, y:H-30, w:40, h:10, vx:0, speed:4.2},
+        bricks:[],
+        lastSpawn:0,
+        spawnEvery:700, // ms
+        lastTime:0,
+      };
+
+      function rnd(min,max){ return Math.random()*(max-min)+min; }
+      function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+      function reset(){
+        state.running=false; state.over=false; state.score=0; state.bricks=[]; state.player.x=W/2-20; state.player.vx=0; state.spawnEvery=700; draw();
+      }
+
+      function spawnBrick(){
+        const size = rnd(20, 46);
+        state.bricks.push({ x:rnd(0, W-size), y:-size, w:size, h:size, vy:rnd(1.4, 2.4) + state.score*0.0008});
+      }
+
+      const keys = new Set();
+      addEventListener('keydown', e=>{ if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key)) { keys.add(e.key); e.preventDefault(); }});
+      addEventListener('keyup',   e=>{ if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key)) { keys.delete(e.key); }});
+
+      // Controles táctiles: toques izquierda/derecha
+      c.addEventListener('touchstart', handleTouch);
+      c.addEventListener('touchmove', handleTouch);
+      c.addEventListener('touchend', ()=>{ state.player.vx=0; });
+      function handleTouch(ev){
+        const rect = c.getBoundingClientRect();
+        const x = (ev.touches[0]?.clientX||0) - rect.left;
+        state.player.vx = (x < rect.width/2 ? -1 : 1) * state.player.speed;
+        ev.preventDefault();
+      }
+
+      function step(t){
+        if(!state.running){ return; }
+        const dt = Math.min(32, t - (state.lastTime||t));
+        state.lastTime = t;
+
+        // Player
+        const p = state.player;
+        const left = keys.has('ArrowLeft')||keys.has('a')||keys.has('A');
+        const right= keys.has('ArrowRight')||keys.has('d')||keys.has('D');
+        if(left && !right) p.vx = -p.speed; else if(right && !left) p.vx = p.speed; else if(!left && !right) p.vx *= 0.8;
+        p.x = clamp(p.x + p.vx, 0, W - p.w);
+
+        // Spawns
+        state.lastSpawn += dt;
+        if(state.lastSpawn >= state.spawnEvery){ state.lastSpawn = 0; spawnBrick(); }
+
+        // Move bricks
+        for(let b of state.bricks){ b.y += b.vy; }
+        // Remove off-screen
+        state.bricks = state.bricks.filter(b=> b.y < H+10);
+
+        // Collisions
+        for(let b of state.bricks){ if( b.x < p.x+p.w && b.x+b.w > p.x && b.y < p.y+p.h && b.y+b.h > p.y){ gameOver(); return; } }
+
+        // Score & difficulty
+        state.score += dt * 0.02; // ~50 pts por segundo
+        if(state.spawnEvery > 340) state.spawnEvery -= dt * 0.02; // acelera spawns
+
+        draw();
+        requestAnimationFrame(step);
+      }
+
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        // Fondo
+        ctx.fillStyle = '#0d0d12';
+        ctx.fillRect(0,0,W,H);
+        // Player
+        ctx.fillStyle = '#FFCF02';
+        const p = state.player; ctx.fillRect(p.x, p.y, p.w, p.h);
+        // Bricks
+        for(let i=0;i<state.bricks.length;i++){
+          const b = state.bricks[i];
+          ctx.fillStyle = i%2? '#5cc0c6' : '#e72486';
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+        }
+        // HUD
+        ctx.fillStyle = '#ececec';
+        ctx.font = '14px Inter, system-ui';
+        ctx.fillText('Puntos: ' + Math.floor(state.score), 10, 20);
+        ctx.fillText('Mejor: ' + Math.floor(state.best), W-120, 20);
+
+        if(state.over){
+          ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0,0,W,H);
+          ctx.fillStyle = '#fff'; ctx.font='bold 22px Inter, system-ui';
+          ctx.textAlign='center';
+          ctx.fillText('¡Perdiste!', W/2, H/2-10);
+          ctx.font='14px Inter, system-ui';
+          ctx.fillText('Puntos: '+Math.floor(state.score)+' • Presiona Reiniciar', W/2, H/2+18);
+          ctx.textAlign='start';
+        }
+        const hud = document.getElementById('hud');
+        if(hud) hud.textContent = 'Puntos: ' + Math.floor(state.score) + ' • Mejor: ' + Math.floor(state.best);
+      }
+
+      function start(){ if(state.over) reset(); state.running=true; state.lastTime=performance.now(); requestAnimationFrame(step); }
+      function pause(){ state.running=false; }
+      function gameOver(){ state.running=false; state.over=true; if(state.score > state.best){ state.best = state.score; localStorage.setItem('EL PROGRAMA_best', String(Math.floor(state.best))); } draw(); }
+
+      // Botones UI
+      document.getElementById('startBtn')?.addEventListener('click', start);
+      document.getElementById('pauseBtn')?.addEventListener('click', pause);
+      document.getElementById('resetBtn')?.addEventListener('click', reset);
+
+      // Dibujo inicial
+      reset();
+    })();
+  </script>
+
+  <!--
+  Checklist rápido para tu entrega de maestría:
+  1) Colores de marca aplicados: #FFCF02, #5cc0c6, #e72486.
+  2) Título y hero ajustados a la convocatoria.
+  3) Botón de descarga de PDF y vista en navegador (coloca el archivo en /docs/...).
+  4) Formulario de subida de EPK en PDF con validaciones y barra de progreso (demo sin backend).
+  5) Mini‑juego sencillo tipo esquivar ladrillos con marcador y récord local.
+  6) Logo: reemplaza assets/radiosad-logo.svg.
+  7) Lista para subir a GitHub Pages / Netlify.
+  -->
+</body>
+</html>
